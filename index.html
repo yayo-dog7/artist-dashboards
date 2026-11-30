@@ -33,29 +33,34 @@
     </script>
     <style>
       :root {
-        --bg: #fffef8;
-        --bg-soft: #fdf8ec;
-        --card: #ffffff;
-        --ink: #1c1a17;
-        --ink-2: #4a463f;
-        --ink-3: #7a756a;
-        --line: #e9e1cf;
-        --line-strong: #ddd2b8;
-        --radius: 20px;
-        --shadow: 0 2px 10px rgba(60, 48, 20, 0.06), 0 10px 28px rgba(60, 48, 20, 0.05);
-        --shadow-hover: 0 4px 14px rgba(60, 48, 20, 0.08), 0 16px 36px rgba(60, 48, 20, 0.08);
+        color-scheme: dark;
+        --bg: #121214;
+        --bg-soft: #17181b;
+        --card: #1a1b1e;
+        --ink: #f5f2ea;
+        --ink-2: #cfccc2;
+        --ink-3: #a49e8d;
+        --line: #2b2c30;
+        --line-strong: #3f4046;
+        --radius: 24px;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.35);
+        --shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.4), 0 26px 54px rgba(0, 0, 0, 0.5);
       }
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; }
       body {
         font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", system-ui, sans-serif;
-        background: var(--bg);
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(900px 420px at 12% -80px, rgba(46, 158, 79, 0.10), rgba(46, 158, 79, 0) 60%),
+          radial-gradient(900px 420px at 88% -80px, rgba(217, 164, 65, 0.09), rgba(217, 164, 65, 0) 60%);
         color: var(--ink);
         line-height: 1.7;
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
       }
       a { color: inherit; }
+      ::selection { background: rgba(217, 164, 65, 0.35); color: #fff8e6; }
 
       /* ---------- Boot shell ---------- */
       #boot {
@@ -70,7 +75,7 @@
         width: 40px; height: 40px; margin: 0 auto 16px;
         border-radius: 50%;
         border: 3px solid var(--line);
-        border-top-color: #c9a227;
+        border-top-color: #d9a441;
         animation: spin 0.9s linear infinite;
       }
       @keyframes spin { to { transform: rotate(360deg); } }
@@ -85,10 +90,10 @@
         min-height: 44px; min-width: 160px;
         padding: 10px 22px;
         font: inherit; font-size: 15px; font-weight: 700;
-        color: #fff; background: #1c1a17;
+        color: #121214; background: var(--ink);
         border: 0; border-radius: 999px; cursor: pointer;
       }
-      #reload-btn:focus-visible { outline: 3px solid #c9a227; outline-offset: 3px; }
+      #reload-btn:focus-visible { outline: 3px solid #d9a441; outline-offset: 3px; }
 
       /* ---------- Layout ---------- */
       .wrap {
@@ -104,7 +109,12 @@
       @media (min-width: 768px) { .head { margin-bottom: 36px; } }
       h1 {
         margin: 0 0 12px;
-        font-size: 30px; line-height: 1.3; font-weight: 800; letter-spacing: 0.01em;
+        font-size: 30px; line-height: 1.3; font-weight: 800; letter-spacing: 0.03em;
+      }
+      h1::after {
+        content: ""; display: block;
+        width: 64px; height: 3px; margin-top: 16px; border-radius: 2px;
+        background: linear-gradient(90deg, #3ecf6e 0%, #d9a441 100%);
       }
       @media (min-width: 768px) { h1 { font-size: 40px; } }
       .intro {
@@ -136,22 +146,34 @@
         transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
       }
       .card::before {
-        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; z-index: 2;
         background: var(--accent, var(--line-strong));
       }
       .card:hover { box-shadow: var(--shadow-hover); border-color: var(--line-strong); transform: translateY(-2px); }
-      .card:focus-visible { outline: 3px solid #c9a227; outline-offset: 3px; }
+      .card:focus-visible { outline: 3px solid var(--accent, #d9a441); outline-offset: 3px; }
       .card:active { transform: translateY(0); }
 
-      .card-mrs { --accent: #2e9e4f; background: linear-gradient(180deg, #f4fbf2 0%, #ffffff 42%); }
-      .card-kaze { --accent: #d9a441; background: linear-gradient(180deg, #fdf8ec 0%, #ffffff 42%); }
+      .card-mrs { --accent: #3ecf6e; background: linear-gradient(180deg, rgba(46, 158, 79, 0.16) 0%, var(--card) 46%); }
+      .card-mrs:hover { border-color: rgba(62, 207, 110, 0.55); }
+      .card-kaze { --accent: #d9a441; background: linear-gradient(180deg, rgba(217, 164, 65, 0.13) 0%, var(--card) 46%); }
+      .card-kaze:hover { border-color: rgba(217, 164, 65, 0.55); }
+      .card-kaze h2 { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif; letter-spacing: 0.05em; }
       .card-idol { --accent: #c9a227; min-height: 0; }
 
       .emoji {
         font-size: 38px; line-height: 1; margin-bottom: 14px;
       }
       .card-idol .emoji { font-size: 30px; margin-bottom: 10px; }
-      .card img.photo{width:100%;height:auto;display:block;border-radius:14px;margin:0 0 12px}
+      .card img.photo {
+        width: calc(100% + 40px); max-width: none; height: 210px;
+        object-fit: cover; object-position: 50% 32%;
+        display: block; border-radius: 0;
+        margin: -22px -20px 16px;
+      }
+      @media (min-width: 768px) {
+        .card img.photo { height: 250px; }
+      }
+      .card-kaze img.photo { object-position: 50% 22%; }
       .card h2 {
         margin: 0 0 6px;
         font-size: 20px; line-height: 1.35; font-weight: 800;
@@ -169,11 +191,11 @@
       .open-row {
         display: flex; align-items: center; justify-content: space-between;
         margin-top: 18px; padding-top: 14px;
-        border-top: 1px solid #f0e9d8;
+        border-top: 1px solid var(--line);
         font-size: 13.5px; font-weight: 700;
       }
       .open-row .arrow { font-size: 18px; line-height: 1; color: var(--ink-3); }
-      .card:hover .arrow { color: var(--ink); }
+      .card:hover .arrow { color: var(--accent, var(--ink)); }
 
       footer {
         margin-top: 32px; padding-top: 20px;
@@ -186,7 +208,7 @@
         footer { margin-top: 44px; }
         footer p { text-align: left; }
       }
-    </style>
+</style>
   </head>
   <body>
     <div id="boot" role="status" aria-live="polite">
